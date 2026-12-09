@@ -42,7 +42,13 @@ jobs:
           EOF
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace > build.log 2>&1
+
+      - name: Show errors only
+        if: failure()
+        run: |
+          echo "===== ERRORES ====="
+          grep -n -E "^e: |error:|\[ksp\]" build.log | head -n 40
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
