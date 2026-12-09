@@ -32,6 +32,15 @@ jobs:
           echo "android.enableJetifier=true" >> gradle.properties
           echo "org.gradle.jvmargs=-Xmx4g" >> gradle.properties
 
+      - name: Add Material Components dependency
+        run: |
+          cat >> app/build.gradle << 'EOF'
+
+          dependencies {
+              implementation 'com.google.android.material:material:1.11.0'
+          }
+          EOF
+
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
